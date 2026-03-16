@@ -1,4 +1,4 @@
-
+import {movies} from './assets/movies.js'
 
 function App() {
   
