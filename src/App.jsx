@@ -4,10 +4,16 @@ import { movies } from './assets/movies.js'
 function App() {
   const [movie] = movies;
   const { title, genre } = movie;
-  const [selectedFilter, setelectedFilter] = useState('')
+  const [selectedFilter, setSelectedFilter] = useState('');
+  const [filteredMovies, setFilteredMovies] = useState('');
 
-  function handleFilter(e) { //rendere lo 'state' uguale al 'value' del select
-    setelectedFilter(e.target.value);
+  function handleFilter(e) {
+    setSelectedFilter(e.target.value);
+    console.log(selectedFilter);
+    
+  }
+  function handleFilteredMovies(e) {
+    setFilteredMovies(movies.filter(movie.genre.includes({ selectedFilter })));
   }
 
   return (
@@ -32,7 +38,7 @@ function App() {
           </div>
 
           {/* Ciclo array per stampare film in pagina */}
-          {movies.map((movie) => {
+          {/*           {movies.map((movie) => {
             const { title, genre } = movie;
             return (
               <div className="card" key={title}>
@@ -40,7 +46,12 @@ function App() {
                 <small>{genre}</small>
               </div>
             )
-          })}
+          })} */}
+
+          <div className="card" key={title}>
+            <h3>{title}</h3>
+            <small>{genre}</small>
+          </div>
 
         </div>
       </main>
