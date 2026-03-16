@@ -2,9 +2,13 @@ import { useEffect, useState } from 'react'
 import { movies } from './assets/movies.js'
 
 function App() {
-          const [movie] = movies;
-          const { title, genre } = movie;
+  const [movie] = movies;
+  const { title, genre } = movie;
+  const [selectedFilter, setelectedFilter] = useState('')
 
+  function handleFilter(e) { //rendere lo 'state' uguale al 'value' del select
+    setelectedFilter(e.target.value);
+  }
 
   return (
     <>
@@ -15,17 +19,19 @@ function App() {
       <main>
         <div className="container">
 
-        <div>
-          <label htmlFor="genres">Filtra per genere  </label>
-          <select name="genres" id="genres">
-            <option value="">Scegli un genere</option>
-            <option value="ciao">ciao</option>
-            <option value="ciao">ciao</option>
-            <option value="ciao">ciao</option>
-          </select>
-        </div>
+          {/* Filtra per genere */}
+          <div>
+            <label htmlFor="genres">Filtra per genere </label>
+            <select name="genres" id="genres" onChange={handleFilter}>
+              <option value="">Scegli un genere</option>
+              <option value="Fantascienza">Fantascienza</option>
+              <option value="Thriller">Thriller</option>
+              <option value="Romantico">Romantico</option>
+              <option value="Azione">Azione</option>
+            </select>
+          </div>
 
-
+          {/* Ciclo array per stampare film in pagina */}
           {movies.map((movie) => {
             const { title, genre } = movie;
             return (
