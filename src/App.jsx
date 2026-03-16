@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { movies } from './assets/movies.js'
 
 function App() {
+          const [movie] = movies;
+          const { title, genre } = movie;
 
 
   return (
@@ -11,8 +13,19 @@ function App() {
       </header>
 
       <main>
-
         <div className="container">
+
+        <div>
+          <label htmlFor="genres">Filtra per genere  </label>
+          <select name="genres" id="genres">
+            <option value="">Scegli un genere</option>
+            <option value="ciao">ciao</option>
+            <option value="ciao">ciao</option>
+            <option value="ciao">ciao</option>
+          </select>
+        </div>
+
+
           {movies.map((movie) => {
             const { title, genre } = movie;
             return (
@@ -22,8 +35,8 @@ function App() {
               </div>
             )
           })}
-        </div>
 
+        </div>
       </main>
     </>
   )
